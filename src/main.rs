@@ -105,8 +105,13 @@ fn complete_task(tasks: &mut Vec<Task>) {
         }
     };
 
-    tasks[index].complete();
-    println!("✅ Task completed!");
+    match tasks.get_mut(index) {
+    Some(task) => {
+        task.complete();
+        println!("Task completed!");
+    }
+    None => println!("Task not found."),
+}
 }
 
 
